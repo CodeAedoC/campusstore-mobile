@@ -1,5 +1,5 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ProductCard } from '@/components/ProductCard';
@@ -48,26 +48,45 @@ export default function CategoryDetailScreen() {
   return (
     <SafeAreaView style={styles.safeArea} edges={['bottom']}>
       <Stack.Screen options={{ title: category?.name ?? 'Category' }} />
-      <ScrollView
-        style={styles.scrollView}
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}>
-        <View style={styles.banner}>
-          <Text style={styles.campusLabel}>Scaler School of Technology</Text>
-          <Text style={styles.categoryTitle}>{category.name}</Text>
-          <Text style={styles.categorySubtitle}>
-            {categoryProducts.length} campus essentials available
-          </Text>
-        </View>
-
-        <View style={styles.productGrid}>
-          {categoryProducts.map((product) => (
-            <View key={product.id} style={styles.cardSlot}>
-              <ProductCard product={product} onAdd={handleAddProduct} />
-            </View>
-          ))}
-        </View>
-      </ScrollView>
+      <FlatList
+        data={categoryProducts}
+        renderItem={({ item }) => (
+          <View style={styles.cardWrapper}>
+            <ProductCard product={item} onAdd={handleAddProduct} />
+          </View>
+        )}
+        keyExtractor={(item) => item.id}
+        numColumns={2}
+        columnWrapperStyle={styles.columnWrapper}
+        contentContainerStyle={styles.listContent}
+        showsVerticalScrollIndicator={false}
+        ListHeaderComponent={
+          <View style={styles.banner}>
+            <Text style={styles.campusLabel}>Scaler School of Technology</Text>
+            <Text style={styles.categoryTitle}>{category.name}</Text>
+            <Text style={styles.categorySubtitle}>
+              {categoryProducts.length} campus{' '}
+              {categoryProducts.length === 1 ? 'essential' : 'essentials'} available
+            </Text>
+          </View>
+        }
+        ListEmptyComponent={
+          <View style={styles.emptyCard}>
+            <Text style={styles.emptyTitle}>No products in this category yet</Text>
+            <Text style={styles.emptyMessage}>
+              Items for {category.name} are not stocked right now. Please check back later or
+              browse another campus aisle.
+            </Text>
+            <Pressable
+              onPress={() => router.back()}
+              accessibilityRole="button"
+              accessibilityLabel="Browse other categories"
+              style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
+              <Text style={styles.backButtonText}>Browse Other Categories</Text>
+            </Pressable>
+          </View>
+        }
+      />
     </SafeAreaView>
   );
 }
@@ -77,12 +96,10 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.light.background,
   },
-  scrollView: {
-    flex: 1,
-  },
-  scrollContent: {
+  listContent: {
     padding: Spacing.lg,
-    gap: Spacing.lg,
+    paddingBottom: Spacing.xxl,
+    flexGrow: 1,
   },
   banner: {
     backgroundColor: Colors.light.surface,
@@ -91,6 +108,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.light.border,
     gap: Spacing.xs,
+    marginBottom: Spacing.lg,
   },
   campusLabel: {
     fontSize: 12,
@@ -107,14 +125,35 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: Colors.light.textSecondary,
   },
-  productGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+  columnWrapper: {
     justifyContent: 'space-between',
+    gap: Spacing.md,
   },
-  cardSlot: {
-    width: '48%',
+  cardWrapper: {
+    flex: 1,
+    maxWidth: '48.5%',
     marginBottom: Spacing.md,
+  },
+  emptyCard: {
+    backgroundColor: Colors.light.surface,
+    borderRadius: 16,
+    padding: Spacing.xl,
+    borderWidth: 1,
+    borderColor: Colors.light.border,
+    alignItems: 'center',
+    gap: Spacing.md,
+  },
+  emptyTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: Colors.light.text,
+    textAlign: 'center',
+  },
+  emptyMessage: {
+    fontSize: 14,
+    lineHeight: 20,
+    color: Colors.light.textSecondary,
+    textAlign: 'center',
   },
   centeredContainer: {
     flex: 1,
