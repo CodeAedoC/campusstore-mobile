@@ -15,14 +15,18 @@ A progressive React Native & Expo campus-essentials browsing app built for **Sca
 
 ### Milestone 3 — Category Navigation (`assignment-3`)
 - Root `src/app/_layout.tsx` using Expo Router `Stack` and `src/app/(tabs)/_layout.tsx` preserving Home & Explore native tabs.
-- Dynamic route `src/app/category/[id].tsx` reading typed `useLocalSearchParams`, finding the category via `categories.find`, and setting `Stack.Screen` title with `category?.name ?? 'Category'`.
-- Graceful `"Category not found"` fallback with Back navigation for unknown category IDs (e.g., `/category/999`).
+- Dynamic route `src/app/category/[id].tsx` reading typed `useLocalSearchParams`, finding the category via `categories.find`, and handling unknown IDs gracefully.
 
-## Screenshots (Milestone 3)
+### Milestone 4 — Product Data and Reusable Cards (`assignment-4`)
+- Typed product catalog in `src/data/products.ts` (`Product` type + 14 campus products across 6 categories, `>= 2` per category).
+- Reusable `ProductCard` component in `src/components/ProductCard.tsx` showing product image (with fallback), 2-line name, pack quantity, `₹` price, and `ADD` button.
+- Filtered category inventory via `products.filter` rendered in `ScrollView` with `map`, triggering a product-specific placeholder `Alert` on `ADD`.
 
-| Dynamic Category Route | Navigation & Fallback View |
+## Screenshots (Milestone 4)
+
+| Products in Category | ADD Alert |
 | --- | --- |
-| ![Assignment 3 Screenshot 1](docs/screenshots/Assignment-3-1.jpeg) | ![Assignment 3 Screenshot 2](docs/screenshots/Assignment-3-2.jpeg) |
+| ![Assignment 4 Screenshot 1](docs/screenshots/Assignment-4-1.jpeg) | ![Assignment 4 Screenshot 2](docs/screenshots/Assignment-4-2.jpeg) |
 
 ## Demo Videos
 
