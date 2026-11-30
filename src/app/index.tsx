@@ -1,9 +1,20 @@
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useState } from 'react';
+import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { CategoryCard } from '@/components/CategoryCard';
 import { Colors, Spacing } from '@/constants/theme';
+import { Category, categories } from '@/data/categories';
 
 export default function HomeScreen() {
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const trimmedQuery = searchQuery.trim();
+
+  const handleCategoryPress = (category: Category) => {
+    Alert.alert('Category Selected', `You selected ${category.name}`);
+  };
+
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
       <ScrollView
@@ -28,10 +39,27 @@ export default function HomeScreen() {
           <View style={styles.searchInputRow}>
             <TextInput
               style={styles.searchInput}
+              value={searchQuery}
+              onChangeText={setSearchQuery}
               placeholder="Search notebooks, snacks, study gear..."
               placeholderTextColor={Colors.light.textMuted}
             />
+            {searchQuery.length > 0 && (
+              <Pressable
+                onPress={() => setSearchQuery('')}
+                accessibilityRole="button"
+                accessibilityLabel="Clear search query"
+                style={({ pressed }) => [styles.clearButton, pressed && styles.pressed]}>
+                <Text style={styles.clearButtonText}>Clear</Text>
+              </Pressable>
+            )}
           </View>
+
+          {trimmedQuery.length > 0 && (
+            <View style={styles.searchPreviewBox}>
+              <Text style={styles.searchPreviewText}>Searching for: {trimmedQuery}</Text>
+            </View>
+          )}
         </View>
 
         <View style={styles.section}>
@@ -41,12 +69,14 @@ export default function HomeScreen() {
             curated for students at Scaler School of Technology.
           </Text>
 
-          <View style={styles.infoCard}>
-            <Text style={styles.infoTitle}>Curated for Campus Life</Text>
-            <Text style={styles.infoBody}>
-              From lab notebooks and pens before a morning lecture to late-night study snacks and
-              insulated flasks, browse everything available at the student desk.
-            </Text>
+          <View style={styles.categoryGrid}>
+            {categories.map((category) => (
+              <CategoryCard
+                key={category.id}
+                category={category}
+                onPress={handleCategoryPress}
+              />
+            ))}
           </View>
         </View>
       </ScrollView>
@@ -128,13 +158,42 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
     borderColor: Colors.light.border,
-    paddingHorizontal: Spacing.md,
+    paddingLeft: Spacing.md,
+    paddingRight: Spacing.sm,
+    gap: Spacing.sm,
   },
   searchInput: {
     flex: 1,
     height: 46,
     fontSize: 15,
     color: Colors.light.text,
+  },
+  clearButton: {
+    backgroundColor: Colors.light.primarySoft,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: 6,
+    borderRadius: 8,
+  },
+  clearButtonText: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: Colors.light.primary,
+  },
+  pressed: {
+    opacity: 0.75,
+  },
+  searchPreviewBox: {
+    backgroundColor: Colors.light.backgroundElement,
+    borderRadius: 10,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.sm,
+    borderWidth: 1,
+    borderColor: Colors.light.primarySoft,
+  },
+  searchPreviewText: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: Colors.light.primary,
   },
   section: {
     gap: Spacing.md,
@@ -149,22 +208,9 @@ const styles = StyleSheet.create({
     lineHeight: 21,
     color: Colors.light.textSecondary,
   },
-  infoCard: {
-    backgroundColor: Colors.light.backgroundElement,
-    borderRadius: 14,
-    padding: Spacing.lg,
-    borderWidth: 1,
-    borderColor: Colors.light.primarySoft,
-    gap: Spacing.xs,
-  },
-  infoTitle: {
-    fontSize: 15,
-    fontWeight: '700',
-    color: Colors.light.primary,
-  },
-  infoBody: {
-    fontSize: 14,
-    lineHeight: 20,
-    color: Colors.light.textSecondary,
+  categoryGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
   },
 });

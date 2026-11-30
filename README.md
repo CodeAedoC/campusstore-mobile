@@ -2,18 +2,23 @@
 
 A progressive React Native & Expo campus-essentials browsing app built for **Scaler School of Technology** students.
 
-## Milestone 1 — Foundation: CampusStore Home (`assignment-1`)
+## Milestone Summary
 
+### Milestone 1 — Foundation: CampusStore Home (`assignment-1`)
 - Static CampusStore Home screen built with `SafeAreaView`, `ScrollView`, `View`, `Text`, `TextInput`, and `StyleSheet.create`.
-- Header featuring app identity, tagline (`Ready for your next class`), campus location (`Scaler School of Technology`), and horizontal `flexDirection: 'row'` layout.
-- Uncontrolled search input placeholder and `"Shop by Category"` introduction section.
-- Static Explore tab with campus pickup details.
+- Header with app identity, tagline, campus location, and horizontal Flexbox layout.
 
-## Screenshots
+### Milestone 2 — Interactive Home + Data-Driven Categories (`assignment-2`)
+- Controlled search bar using `useState` with conditional Clear button and `"Searching for: ..."` preview.
+- Typed category catalog in `src/data/categories.ts` (`Category` type + 6 campus categories).
+- Reusable `CategoryCard` component in `src/components/CategoryCard.tsx` with `Pressable`, `Image`, and fallback initials.
+- Responsive 2-column category grid using `categories.map` and `flexWrap: 'wrap'`, showing a selection `Alert` on tap.
 
-| Home Screen (Top) | Home & Explore View |
+## Screenshots (Milestone 2)
+
+| Controlled Search & Grid | Category Selection Alert |
 | --- | --- |
-| ![Assignment 1 Screenshot 1](docs/screenshots/Assignment-1-1.jpeg) | ![Assignment 1 Screenshot 2](docs/screenshots/Assignment-1-2.jpeg) |
+| ![Assignment 2 Screenshot 1](docs/screenshots/Assignment-2-1.jpeg) | ![Assignment 2 Screenshot 2](docs/screenshots/Assignment-2-2.jpeg) |
 
 ## Demo Videos
 
