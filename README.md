@@ -11,14 +11,18 @@ A progressive React Native & Expo campus-essentials browsing app built for **Sca
 ### Milestone 2 — Interactive Home + Data-Driven Categories (`assignment-2`)
 - Controlled search bar using `useState` with conditional Clear button and `"Searching for: ..."` preview.
 - Typed category catalog in `src/data/categories.ts` (`Category` type + 6 campus categories).
-- Reusable `CategoryCard` component in `src/components/CategoryCard.tsx` with `Pressable`, `Image`, and fallback initials.
-- Responsive 2-column category grid using `categories.map` and `flexWrap: 'wrap'`, showing a selection `Alert` on tap.
+- Reusable `CategoryCard` component in `src/components/CategoryCard.tsx`.
 
-## Screenshots (Milestone 2)
+### Milestone 3 — Category Navigation (`assignment-3`)
+- Root `src/app/_layout.tsx` using Expo Router `Stack` and `src/app/(tabs)/_layout.tsx` preserving Home & Explore native tabs.
+- Dynamic route `src/app/category/[id].tsx` reading typed `useLocalSearchParams`, finding the category via `categories.find`, and setting `Stack.Screen` title with `category?.name ?? 'Category'`.
+- Graceful `"Category not found"` fallback with Back navigation for unknown category IDs (e.g., `/category/999`).
 
-| Controlled Search & Grid | Category Selection Alert |
+## Screenshots (Milestone 3)
+
+| Dynamic Category Route | Navigation & Fallback View |
 | --- | --- |
-| ![Assignment 2 Screenshot 1](docs/screenshots/Assignment-2-1.jpeg) | ![Assignment 2 Screenshot 2](docs/screenshots/Assignment-2-2.jpeg) |
+| ![Assignment 3 Screenshot 1](docs/screenshots/Assignment-3-1.jpeg) | ![Assignment 3 Screenshot 2](docs/screenshots/Assignment-3-2.jpeg) |
 
 ## Demo Videos
 

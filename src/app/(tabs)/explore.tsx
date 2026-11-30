@@ -1,9 +1,13 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Colors, Spacing } from '@/constants/theme';
+import { categories } from '@/data/categories';
 
 export default function ExploreScreen() {
+  const router = useRouter();
+
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
       <ScrollView
@@ -25,11 +29,27 @@ export default function ExploreScreen() {
         </View>
 
         <View style={styles.card}>
-          <Text style={styles.cardTitle}>What You Can Browse</Text>
+          <Text style={styles.cardTitle}>Jump to a Category</Text>
           <Text style={styles.cardText}>
-            Stationery, quick study snacks, ergonomic study gear, reusable bottles, and hostel room
-            essentials.
+            Tap any aisle below to open its category screen directly:
           </Text>
+          <View style={styles.chipList}>
+            {categories.map((category) => (
+              <Pressable
+                key={category.id}
+                onPress={() =>
+                  router.push({
+                    pathname: '/category/[id]',
+                    params: { id: category.id },
+                  })
+                }
+                accessibilityRole="button"
+                accessibilityLabel={`Open ${category.name}`}
+                style={({ pressed }) => [styles.chip, pressed && styles.pressed]}>
+                <Text style={styles.chipText}>{category.name}</Text>
+              </Pressable>
+            ))}
+          </View>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -74,7 +94,7 @@ const styles = StyleSheet.create({
     padding: Spacing.lg,
     borderWidth: 1,
     borderColor: Colors.light.border,
-    gap: Spacing.xs,
+    gap: Spacing.sm,
   },
   cardTitle: {
     fontSize: 16,
@@ -85,5 +105,27 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
     color: Colors.light.textSecondary,
+  },
+  chipList: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: Spacing.sm,
+    marginTop: Spacing.xs,
+  },
+  chip: {
+    backgroundColor: Colors.light.backgroundElement,
+    borderWidth: 1,
+    borderColor: Colors.light.primarySoft,
+    borderRadius: 999,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.xs,
+  },
+  chipText: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: Colors.light.primary,
+  },
+  pressed: {
+    opacity: 0.75,
   },
 });
