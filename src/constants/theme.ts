@@ -1,0 +1,41 @@
+export const Colors = {
+  light: {
+    text: '#0F172A',
+    textSecondary: '#475569',
+    textMuted: '#64748B',
+    background: '#F8FAFC',
+    surface: '#FFFFFF',
+    backgroundElement: '#EFF6FF',
+    backgroundSelected: '#DBEAFE',
+    primary: '#1D4ED8',
+    primarySoft: '#DBEAFE',
+    border: '#E2E8F0',
+    accentGreenBg: '#DCFCE7',
+    accentGreenText: '#166534',
+    danger: '#DC2626',
+  },
+  dark: {
+    text: '#0F172A',
+    textSecondary: '#475569',
+    textMuted: '#64748B',
+    background: '#F8FAFC',
+    surface: '#FFFFFF',
+    backgroundElement: '#EFF6FF',
+    backgroundSelected: '#DBEAFE',
+    primary: '#1D4ED8',
+    primarySoft: '#DBEAFE',
+    border: '#E2E8F0',
+    accentGreenBg: '#DCFCE7',
+    accentGreenText: '#166534',
+    danger: '#DC2626',
+  },
+} as const;
+
+export const Spacing = {
+  xs: 4,
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 24,
+  xxl: 32,
+} as const;
